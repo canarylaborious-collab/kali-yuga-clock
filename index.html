@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Existing tags... -->
+
+  <!-- Discord / Open Graph Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kali Yuga Countdown Clock">
+  <meta property="og:description" content="Approximately 426,873 years remaining in the Kali Yuga • GINTORI's Punishment for Mankind">
+  <meta property="og:url" content="https://www.kali-yuga-clock.fyi/">
+  <meta property="og:image" content="https://www.kali-yuga-clock.fyi/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Kali Yuga Clock">
+
+  <!-- Nice colored left border on Discord -->
+  <meta name="theme-color" content="#8B0000"> <!-- Dark red / apocalyptic feel, change as you like -->
+
+  <!-- Forces large image preview -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kali Yuga Countdown</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #1a0033, #000000);
+            color: #ffcc00;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        h1 {
+            font-size: 3em;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #ffcc00;
+        }
+        .countdown {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px auto;
+            max-width: 1200px;
+        }
+        .unit {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ffcc00;
+            min-width: 140px;
+        }
+        .value {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        .label {
+            font-size: 1.1em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #ff6666;
+            text-shadow: 0 0 8px #ff0000;
+        }
+    </style>
+</head>
+<body>
+    <h1>KALI YUGA COUNTDOWN</h1>
+    <p style="font-size:1.3em;">Approximately 426,873 years remaining</p>
+    
+    <div class="countdown" id="countdown">
+        <!-- JS will populate this -->
+    </div>
+
+    <div class="footer">
+        GINTORI's Punishment for Mankind
+    </div>
+
+    <script>
+        // Current year (2026) → target ~428899 CE
+        const currentYear = 2026;
+        const targetYear = 428899;
+        const totalYearsLeft = targetYear - currentYear; // ~426873
+
+        function updateCountdown() {
+            const now = new Date();
+            
+            // Calculate remaining milliseconds in current year
+            const startOfNextYear = new Date(now.getFullYear() + 1, 0, 1);
+            const msLeftThisYear = startOfNextYear - now;
+
+            // Fractional year remaining
+            const fractionOfYear = msLeftThisYear / (365.25 * 24 * 60 * 60 * 1000);
+
+            let yearsLeft = totalYearsLeft - 1 + fractionOfYear;
+
+            // Break down the fractional part
+            let remaining = yearsLeft;
+            const years = Math.floor(remaining);
+            remaining = (remaining - years) * 12;
+
+            const months = Math.floor(remaining);
+            remaining = (remaining - months) * (365.25 / 12 / 7);
+
+            const weeks = Math.floor(remaining);
+            remaining = (remaining - weeks) * 7;
+
+            const days = Math.floor(remaining);
+            remaining = (remaining - days) * 24;
+
+            const hours = Math.floor(remaining);
+            remaining = (remaining - hours) * 60;
+
+            const minutes = Math.floor(remaining);
+            remaining = (remaining - minutes) * 60;
+
+            const seconds = Math.floor(remaining);
+
+            const html = `
+                <div class="unit"><div class="value">${years.toLocaleString()}</div><div class="label">YEARS</div></div>
+                <div class="unit"><div class="value">${months}</div><div class="label">MONTHS</div></div>
+                <div class="unit"><div class="value">${weeks}</div><div class="label">WEEKS</div></div>
+                <div class="unit"><div class="value">${days}</div><div class="label">DAYS</div></div>
+                <div class="unit"><div class="value">${hours}</div><div class="label">HOURS</div></div>
+                <div class="unit"><div class="value">${minutes}</div><div class="label">MINUTES</div></div>
+                <div class="unit"><div class="value">${seconds}</div><div class="label">SECONDS</div></div>
+            `;
+            document.getElementById('countdown').innerHTML = html;
+        }
+
+        // Update every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
